@@ -1,82 +1,262 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML from</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>সাধারণ ক্যালকুলেটর</title>
+  <style>
+    :root{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      --bg: #f3f4f6;
+      --panel: #ffffff;
+      --accent: #2563eb;
+      --dark: #0f172a;
+    }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#e6eefc,#f6f9ff);
+      color:var(--dark);
+      padding:24px;
+    }
+    .calculator{
+      width:320px;
+      background:var(--panel);
+      border-radius:14px;
+      box-shadow:0 10px 30px rgba(18,38,88,0.12);
+      overflow:hidden;
+    }
+    .display {
+      background: linear-gradient(90deg, #f8fafc, #ffffff);
+      padding:18px;
+      text-align:right;
+      font-size:32px;
+      line-height:1;
+      height:72px;
+      box-sizing:border-box;
+    }
+    .sub {
+      font-size:14px;
+      color:#6b7280;
+      opacity:0.9;
+      margin-bottom:6px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .main {
+      font-weight:600;
+      color:var(--dark);
+      word-break:break-all;
+    }
+    .keys{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:10px;
+      padding:16px;
+      background:var(--bg);
+    }
+    button{
+      height:56px;
+      border:0;
+      border-radius:10px;
+      font-size:18px;
+      font-weight:600;
+      cursor:pointer;
+      background:#fff;
+      box-shadow:0 2px 6px rgba(2,6,23,0.06);
+    }
+    button.op { background:#eef2ff; color:var(--accent); }
+    button.fn { background:#fff7ed; color:#b45309; }
+    button.equals { background:var(--accent); color:#fff; font-size:20px; grid-column: span 2; }
+    button.zero { grid-column: span 2; }
+    button:active{ transform:translateY(1px); }
+    @media (max-width:360px){
+      .calculator{ width:100%; }
+      .display{ font-size:28px; height:64px; }
+      button{ height:52px; font-size:16px; }
+    }
+  </style>
 </head>
-        <from>
-<body bgcolor="MistyRose">
-    <tabel align="center" width="700" cellpadding="10">
-    <fieldset>
-        <legend><h1>Studen Information From</h1></legend>
-            <label for="name">Name :
-                <input required id="name" type="text" placeholder="Enter your name">
-            </label>
-            <br>
-            <br>
-            <label for="F-name">Father's name :
-                <input id="F-name" type="text" placeholder="Enter father name">
-            </label>
-            <br>
-            <br>
-            <label for="M-name">Mother's name :
-                <input id="F-name" type="text" placeholder="Enter mother name">
-            </label>
-            <br>
-            <br>
-            <label for Email="Email">Email id:
-                <input id="Email" type="text" placeholder="Email">
-            </label>
-            <br>
-            <br>
-            <label for password="password"> Password id :
-                <input id="password" type="Password" placeholder="Enter your password">
-            </label>
-            <br>
-            <br>
-            <label for="Date of brith">Date of birth</label>
-            <input id="Date of birth" type="date" placeholder="Enter your date of birth">
-            <br>
-            <br>
-            <label for="Gender">Gender :</label> 
-            <input type="radio" name="Gender">Famale
-            <input type="radio" name="Gender">Male
-            <br>
-            <br>
-            <label for="">Select your Country :</label> 
-            <select>
-                <option disabled selected>Select Country</option>
-                <option>Bangladesh</option>
-                <option>Nepal</option>
-                <option>India</option>
-                <option>Japan</option>
-                <option>Bhutan</option>
-            </select>
-            <br>
-            <br>
-            <label for="Url">URL :</label>
-            <input required type="Url">
-            <br>
-            <br>
-            <label for="">Student photo :</label>
-            <br>
-            <br>
-                <img width="100px" src="images.png" alt="">
-                <br>
-                <br>
-                <label for="color">color :</label>
-                <input type="color">
-                <br>
-                <br>
-                <label for="Description"> Description :</label>
-                <textarea cols="0" rows="0"></textarea>
-                <br>
-                <br>
-                <button type="Submit">
-                    Submit
-                </button>
-        </from>  
-    </fieldset>
+<body>
+  <div class="calculator" role="application" aria-label="Calculator">
+    <div class="display" id="display" aria-live="polite">
+      <div class="sub" id="expression"></div>
+      <div class="main" id="result">0</div>
+    </div>
+
+    <div class="keys">
+      <button class="fn" data-action="clear">C</button>
+      <button class="fn" data-action="back">⌫</button>
+      <button class="op" data-value="%">%</button>
+      <button class="op" data-value="÷">÷</button>
+
+      <button data-value="7">7</button>
+      <button data-value="8">8</button>
+      <button data-value="9">9</button>
+      <button class="op" data-value="×">×</button>
+
+      <button data-value="4">4</button>
+      <button data-value="5">5</button>
+      <button data-value="6">6</button>
+      <button class="op" data-value="-">−</button>
+
+      <button data-value="1">1</button>
+      <button data-value="2">2</button>
+      <button data-value="3">3</button>
+      <button class="op" data-value="+">+</button>
+
+      <button class="zero" data-value="0">0</button>
+      <button data-value=".">.</button>
+      <button class="equals" data-action="equals">=</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const displayExpr = document.getElementById('expression');
+      const displayRes = document.getElementById('result');
+      let expr = ''; // expression shown
+      let lastWasOp = false;
+
+      function updateDisplays(){
+        displayExpr.textContent = expr || '';
+        displayRes.textContent = expr ? expr : '0';
+      }
+
+      function sanitizeAndEval(s){
+        // replace visual ×, ÷ signs and percent
+        let safe = s.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+        // handle percent: convert "number%" to "(number/100)"
+        // naive but works for simple inputs like "50%" or "50+10%"
+        safe = safe.replace(/(\d+(\.\d+)?)%/g, '($1/100)');
+        // remove leading operators except minus
+        safe = safe.replace(/^[+\/*]+/, '');
+        // don't allow two operators in a row (except minus after operator for negative numbers) - collapse repeats
+        safe = safe.replace(/([+\-*/]){2,}/g, '$1');
+        // final check: avoid evaluating if ends with operator
+        if (/[+\-*/]$/.test(safe)) return null;
+        try{
+          // Use Function constructor rather than eval for slightly better sandboxing (still local)
+          // Limit length
+          if (safe.length > 200) return null;
+          const val = Function('"use strict"; return (' + safe + ')')();
+          if (Number.isFinite(val)) return +val.toFixed(12); // reduce floating noise
+          return null;
+        }catch(e){
+          return null;
+        }
+      }
+
+      document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-value');
+          const action = btn.getAttribute('data-action');
+
+          if (action === 'clear') {
+            expr = '';
+            lastWasOp = false;
+            updateDisplays();
+            return;
+          }
+          if (action === 'back') {
+            expr = expr.slice(0,-1);
+            lastWasOp = /[+\-×÷*\/]$/.test(expr);
+            updateDisplays();
+            return;
+          }
+          if (action === 'equals') {
+            const result = sanitizeAndEval(expr);
+            if (result === null) {
+              displayRes.textContent = 'Error';
+            } else {
+              expr = String(result).replace(/^-0+(\.\d+)?$/,'0$1'); // fix -0
+              updateDisplays();
+            }
+            lastWasOp = false;
+            return;
+          }
+
+          // Normal value button
+          if (val === '.') {
+            // prevent multiple decimals in the current number
+            const parts = expr.split(/[\+\-×÷\*\/]/);
+            const cur = parts[parts.length -1] || '';
+            if (cur.includes('.')) return;
+            expr += '.';
+            lastWasOp = false;
+            updateDisplays();
+            return;
+          }
+
+          if (/[0-9]/.test(val)) {
+            expr += val;
+            lastWasOp = false;
+            updateDisplays();
+            return;
+          }
+
+          // operator buttons
+          if (/[+\-×÷%]/.test(val)) {
+            // replace operator if previous char was operator (except allow minus after another operator to create negative)
+            if (expr === '' && val !== '-') {
+              // don't allow starting with +,×,÷,%
+              return;
+            }
+            if (/[+\-×÷%]$/.test(expr)) {
+              // replace previous operator (but if previous is '-' and new is '-' keep single)
+              expr = expr.slice(0,-1) + val;
+            } else {
+              expr += val;
+            }
+            lastWasOp = true;
+            updateDisplays();
+            return;
+          }
+        });
+      });
+
+      // keyboard support
+      window.addEventListener('keydown', (e) => {
+        const key = e.key;
+        if ((key >= '0' && key <= '9') || key === '.') {
+          document.querySelector(`button[data-value="${key}"]`)?.click();
+          e.preventDefault();
+        } else if (key === 'Enter' || key === '=') {
+          document.querySelector('button[data-action="equals"]').click();
+          e.preventDefault();
+        } else if (key === 'Backspace') {
+          document.querySelector('button[data-action="back"]').click();
+          e.preventDefault();
+        } else if (key === 'Escape') {
+          document.querySelector('button[data-action="clear"]').click();
+          e.preventDefault();
+        } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+          const map = {'*':'×','/':'÷'};
+          const val = map[key] || key;
+          // map *,/ to visual symbols when matching button
+          const target = document.querySelector(`button[data-value="${val}"]`);
+          if (target) target.click();
+          else {
+            // fallback: build with plain operator
+            document.querySelectorAll('button').forEach(b=>{
+              if (b.getAttribute('data-value') === val) b.click();
+            });
+          }
+          e.preventDefault();
+        } else if (key === '%') {
+          document.querySelector('button[data-value="%"]').click();
+          e.preventDefault();
+        }
+      });
+
+      // initialize
+      updateDisplays();
+
+    })();
+  </script>
 </body>
-</html
+</html>
