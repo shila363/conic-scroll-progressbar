@@ -1,50 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Card Design</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dropdown Menu</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <section id="card">
-    <div class="container">
-      <div class="card">
-        <div class="save">
-          <span>Save: 139৳</span>
-        </div>
-       <div style="text-align: center";>
-        <img style="width" src="assets/btalk.webp" alt="">
-      </div>
-      <div>
-        <div class ="details">
-        <h4>
-          <a href="#">Riversong Motive 3C SW31 Smart Watch</a>
-          <ul>
-            <li>Display: 1.28" HD Colorful Screen</li>
-            <li>Bluetooth: BT 5.1</li>
-            <li>Battery Life: Up to 7 days</li>
-            <li>Waterproof Grade: IP68</li>
-          </ul>
-          <div class="price">
-            <span>1,910৳</span>
-            <span>2,099৳</span>
-          </div>
-          <div class="action">
-            <button>
-              <span><iconify-icon icon="humbleicons:cart" width="24" height="24"></iconify-icon></span>
-              <span>Buy Now</span>
-            </button>
-            <button>
-              <span><iconify-icon icon="fluent:stack-add-24-filled" width="24" height="24"></iconify-icon></span>
-                <span>Add to Compare</span>
-            </button>
-          </div>
-        </h4>
-      </div>
-      </div>
-    </div>
-  </section>
-  <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+
+  <nav class="navbar">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li class="dropdown">
+        <a href="#">Services ▾</a>
+        <ul>
+          <li><a href="#">Web Design</a></li>
+          <li><a href="#">App Development</a></li>
+          <li><a href="#">SEO</a></li>
+        </ul>
+      </li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </nav>
+
 </body>
 </html>
